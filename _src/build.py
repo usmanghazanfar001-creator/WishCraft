@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Static site generator for WishCraft content pages. Run from the project root:  python3 _src/build.py
 Set WISHCRAFT_CONTACT_EMAIL to your public contact address before building."""
-import os, sys, json
+import os, sys, json, re as _re
 sys.path.insert(0, os.path.dirname(__file__))
 from layout import *
 from guides_a import G as GA
@@ -34,6 +34,29 @@ POSTERS = [("elegant-gold","Elegant Gold"),("luxury-black","Luxury Black"),("col
 WTHEMES = [("royal-gold","Royal Gold"),("midnight-luxury","Midnight Luxury"),("rose-romance","Rose Romance"),("blue-celebration","Blue Celebration"),("golden-memories","Golden Memories"),("pastel-birthday","Pastel Birthday"),("black-gold","Black & Gold"),("dreamy-celebration","Dreamy Celebration"),("sapphire-night","Sapphire Night"),("emerald-garden","Emerald Garden"),("lavender-dream","Lavender Dream"),("sunset-glow","Sunset Glow"),("ocean-breeze","Ocean Breeze"),("cherry-blossom","Cherry Blossom"),("royal-purple","Royal Purple"),("crimson-velvet","Crimson Velvet"),("neon-party","Neon Party"),("rose-gold","Rose Gold"),("galaxy","Galaxy"),("tropical-sunrise","Tropical Sunrise"),("mint-fresh","Mint Fresh"),("cloud-white","Cloud White")]
 def strip(items, cols=3):
     return '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));max-width:900px;margin:24px auto 0">%s</div>' % "".join('<figure style="margin:0">%s<figcaption class="meta" style="margin:6px 0 0;text-align:center;font-size:.8rem">%s</figcaption></figure>' % (i, c) for i, c in items)
+
+WISH_PICKS = {
+ "friend": ("colorful","neon-party","pastel-birthday"), "best-friend": ("lavender","galaxy","blue-celebration"),
+ "brother": ("royal-blue","sapphire-night","ocean-breeze"), "sister": ("romantic-pink","cherry-blossom","lavender-dream"),
+ "mother": ("romantic-pink","rose-gold","golden-memories"), "father": ("royal-blue","midnight-luxury","royal-gold"),
+ "husband": ("luxury-black","black-gold","crimson-velvet"), "wife": ("romantic-pink","rose-romance","rose-gold"),
+ "boss": ("minimal-white","cloud-white","royal-gold"), "daughter": ("colorful","tropical-sunrise","mint-fresh"),
+}
+def theme_strip(posters, wishes, note):
+    pm = dict(POSTERS); wm = dict(WTHEMES)
+    items = [(poster_img(posters[0], pm[posters[0]]), pm[posters[0]] + " poster")]
+    items += [(wish_img(w_, wm[w_]), wm[w_] + " wish") for w_ in wishes]
+    return strip(items) + '<p class="meta" style="text-align:center;margin-top:8px">%s <a href="/create">Make yours free</a>.</p>' % note
+def wish_strip(slug):
+    key = sorted([k for k in WISH_PICKS if k in slug], key=len, reverse=True)
+    if key: p, w1, w2 = WISH_PICKS[key[0]]
+    else:
+        n = sum(ord(c) for c in slug)
+        p, w1, w2 = POSTERS[n % 9][0], WTHEMES[n % 22][0], WTHEMES[(n + 7) % 22][0]
+    return theme_strip((p,), (w1, w2), "Sample WishCraft designs you can use with these messages.")
+def guide_strip(slug):
+    n = sum(ord(c) for c in slug)
+    return theme_strip((POSTERS[n % 9][0],), (WTHEMES[n % 22][0], WTHEMES[(n + 11) % 22][0]), "Sample WishCraft templates.")
 TOOL_IMGS = {
  "birthday-poster-maker": lambda: strip([(poster_img(s_, l), l) for s_, l in POSTERS[:4]]),
  "birthday-gif-maker": lambda: strip([(poster_img(s_, l), l) for s_, l in [POSTERS[2], POSTERS[4], POSTERS[6]]]),
@@ -71,6 +94,7 @@ for slug, g in GUIDES.items():
 <p class="kicker">{esc(g["cat"])} · {g["read"]}</p>
 <h1>{esc(g["title"])}</h1>
 <p class="meta">By WishCraft · Updated {g.get("updated", "October 23, 2026")}</p>
+{guide_strip(slug)}
 {g["body"]()}
 {related(slug)}
 </article>'''
@@ -260,6 +284,8 @@ for slug, d in WISH.items():
     path = "/wishes/" + slug
     kind = "ur" if d.get("urdu") else "ar"
     n = wish_count(d)
+    for k_ in ("title", "meta", "desc"):
+        d[k_] = _re.sub(r"(?<![\d,])\d{2}(?![\d,])", str(n), d[k_], count=1)
     secs = ""; toc = ""
     for i, (h, lead, items) in enumerate(d["sections"]):
         sid = "s%d" % (i + 1)
@@ -272,6 +298,7 @@ for slug, d in WISH.items():
 <h1>{esc(d["title"])}</h1>
 <p class="meta">By WishCraft · Updated October 31, 2026 · Tap and hold any message to copy it</p>
 {"".join("<p>%s</p>" % esc(x) for x in d["intro"])}
+{wish_strip(slug)}
 <div class="toc"><strong>On this page</strong><ul>{toc}</ul></div>
 {secs}
 <h2>Tips to make your message more personal</h2>
