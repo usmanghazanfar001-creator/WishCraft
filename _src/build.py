@@ -42,15 +42,25 @@ TOOL_IMGS = {
  "birthday-card-maker": lambda: strip([(poster_img("romantic-pink", "Romantic Pink"), "Card image"), (wish_img("rose-gold", "Rose Gold"), "Animated ecard"), (poster_img("minimal-white", "Minimal White"), "Minimal card")]),
 }
 
+import hashlib, datetime
+_LM_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lastmod.json")
+try: _LM = json.load(open(_LM_FILE))
+except Exception: _LM = {}
+def _touch(path, data):
+    h = hashlib.sha1(data).hexdigest()
+    if path not in _LM or _LM[path]["h"] != h:
+        _LM[path] = {"h": h, "d": datetime.date.today().isoformat()}
+
 def write(path, content, sitemap=True, prio="0.6"):
     fn = os.path.join(ROOT, path.strip("/") + ".html") if path != "/" else os.path.join(ROOT, "index.html")
     if path == "/guides": fn = os.path.join(ROOT, "guides", "index.html")
     os.makedirs(os.path.dirname(fn), exist_ok=True)
     open(fn, "w", encoding="utf8").write(content)
     if sitemap: urls.append((path, prio))
+    _touch(path, content.encode("utf8"))
 
 def related(slug):
-    items = [s for s in ORDER if s != slug][:3]
+    i = ORDER.index(slug); items = [ORDER[(i + k) % len(ORDER)] for k in (1, 2, 3)]  # rotate so every guide gets inbound links
     cards = "".join('<a class="card" href="/guides/%s"><h3>%s</h3><p>%s</p></a>' % (s, esc(GUIDES[s]["title"]), esc(GUIDES[s]["desc"])) for s in items)
     return '<div class="related"><h2>Keep reading</h2><div class="grid">%s</div></div>' % cards
 
@@ -97,10 +107,10 @@ FAQ = [
  ("What languages are supported?", "The interface is in English, and your message can be in any language your device can type. There is also an Urdu quick-message style to help you get started."),
  ("How do I report a problem or request removal?", "Visit the contact page and include the link. We review requests as quickly as we can."),
 ]
-body = '<div class="narrow"><h1>Frequently Asked Questions</h1><p>Short answers about how WishCraft works. If you can\'t find yours, <a href="/contact">get in touch</a>.</p>' + \
+body = '<div class="narrow"><h1>Frequently Asked Questions</h1><p>Short answers about how WishCraft works. If you can\'t find yours, <a href="/contact">get in touch</a>. You can also <a href="/about">learn about WishCraft</a>.</p>' + \
        "".join("<details><summary>%s</summary><p>%s</p></details>" % (esc(q), esc(a)) for q, a in FAQ) + \
        '<div class="callout"><p>Ready to try it? <a href="/create">Create a birthday wish</a> or read the <a href="/guides/how-to-create-a-birthday-surprise-link">step-by-step tutorial</a>.</p></div></div>'
-write("/faq", page("/faq", "WishCraft FAQ: Questions About Birthday Wishes, Links & Privacy",
+write("/faq", page("/faq", "WishCraft FAQ: Birthday Wishes, Links & Privacy",
     "Answers about how WishCraft works: cost, photos, music, link privacy, scheduling, posters, video and GIF export.",
     body, trail=[("/", "Home"), ("/faq", "FAQ")], current="/faq", schema=[faq_schema(FAQ)]), prio="0.7")
 
@@ -139,6 +149,7 @@ body = f'''<div class="narrow"><h1>Contact WishCraft</h1>
 <h2>Reporting a problem</h2>
 <p>For bugs, please tell us your device, browser, what you were doing and what happened. A screenshot helps.</p>
 <h2>Before you write</h2>
+<p>Curious who is behind WishCraft? Read <a href="/about">about the project</a>.</p>
 <p>Your question may already be answered in our <a href="/faq">FAQ</a> or in the <a href="/guides/how-to-create-a-birthday-surprise-link">step-by-step tutorial</a>.</p></div>'''
 write("/contact", page("/contact", "Contact WishCraft: Support, Feedback & Removal Requests",
     "Get in touch with the WishCraft team for support, feedback, bug reports or to request removal of a shared wish.", body,
@@ -266,6 +277,12 @@ for slug, d in WISH.items():
 <h2>Tips to make your message more personal</h2>
 <ul>{tips}</ul>
 <div class="callout"><p><strong>Make it a surprise, not just a text.</strong> Paste your favorite message into the <a href="/create">WishCraft birthday wish creator</a>, add a photo and a song, and send a private animated link, or turn it into a <a href="/create">birthday poster</a>. See the <a href="/guides/how-to-create-a-birthday-surprise-link">step-by-step tutorial</a>.</p></div>
+<h2>Guides that help</h2>
+<ul>
+<li><a href="/guides/how-to-write-a-heartfelt-birthday-message">How to write a heartfelt birthday message</a> if you want to write your own.</li>
+<li><a href="/guides/25-birthday-surprise-ideas">25 creative birthday surprise ideas</a> to go with your message.</li>
+<li><a href="/guides/how-to-make-a-personalized-birthday-card-online">How to make a personalized birthday card online</a> to put your wish on a card.</li>
+</ul>
 <div class="related"><h2>More birthday wishes</h2><div class="grid">{rel}</div><p><a href="/wishes">Browse all birthday wishes →</a></p></div>
 </article>'''
     write(path, page(path, d["meta"], d["desc"], body,
@@ -279,7 +296,7 @@ body = f'''<div class="narrow"><h1>Birthday Wishes &amp; Messages for Everyone</
 <p>Not sure where to start? Read <a href="/guides/how-to-write-a-heartfelt-birthday-message">how to write a heartfelt birthday message</a> first.</p></div>
 <div class="wrap"><div class="grid">{hub_cards}</div></div>
 <div class="narrow"><div class="callout"><p>Want to go beyond a text? <a href="/create">Create a free animated birthday wish</a> with photos, music and your message, then share it with one link.</p></div></div>'''
-write("/wishes", page("/wishes", "Birthday Wishes & Messages for Friends, Family & More | WishCraft",
+write("/wishes", page("/wishes", "Birthday Wishes & Messages for Everyone | WishCraft",
     "Hundreds of original birthday wishes for friends, brothers, sisters, parents, partners, colleagues, in Urdu and more: heartfelt, funny and short.",
     body, trail=[("/", "Home"), ("/wishes", "Birthday wishes")], current="/wishes",
     schema=[{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Birthday Wishes", "url": SITE + "/wishes",
@@ -352,6 +369,20 @@ body = f'''<section class="hero"><div class="wrap">
 </div>
 <h2>How the generator works</h2>
 <p>The generator picks from our hand-written birthday wishes for each relationship and style, then adds the name you enter. It is not AI-written, and that is deliberate: every line has been written and checked by a person. Press the button again for a new set.</p>
+<h2>From a generated line to a message that sounds like you</h2>
+<p>A generated message is a draft. The version that gets remembered adds one real detail. Here is the idea:</p>
+<table>
+<tr><th>Generated</th><th>Personalized</th></tr>
+<tr><td>Happy birthday, Sara. Thank you for being the person I can call at any hour.</td><td>Happy birthday, Sara. Thank you for driving to the airport at 5 a.m. last spring. I hope this year gives you as much as you give.</td></tr>
+<tr><td>Wishing you a year of health and happiness.</td><td>Wishing you a year of health, a quieter schedule and one great trip. I'll help you plan it.</td></tr>
+</table>
+<h2>Tips for choosing a style</h2>
+<ul>
+<li><strong>Heartfelt</strong> suits parents, partners and close friends, and works best with one real memory added.</li>
+<li><strong>Funny</strong> is for people who share your sense of humor. Keep jokes about the situation, not about looks or age.</li>
+<li><strong>Short</strong> is ideal for cards, captions and status updates.</li>
+<li><strong>Blessing</strong> fits families who prefer prayers and good wishes to jokes.</li>
+</ul>
 <h2>What to do with your message</h2>
 <ul>
 <li>Paste it into a <a href="/birthday-surprise-maker">birthday surprise page</a> with photos and music.</li>
@@ -396,6 +427,7 @@ wg_ = "".join('<figure style="margin:0">%s<figcaption style="text-align:center;m
 tfaq = [("How many birthday templates does WishCraft have?", "Nine poster templates and 22 themes for animated birthday wishes, plus frame styles, photo shapes, fonts and animation effects you can combine."),
         ("Are the templates free?", "Yes. All templates and themes are free to use, with no account required."),
         ("Can I change the colors or fonts?", "You can choose between templates, three font styles, text alignment and photo shapes. Colors are set by the template."),
+        ("Can I add a frame around the photo?", "Yes. Both the poster generator and the animated wish creator offer photo frames, including Royal Gold, Silver, Rose, Neon Glow, Crystal, Film Classic, Vintage, Diamond, Rainbow and Emerald, as well as no frame at all."),
         ("Do the previews show real birthdays?", "No. The previews use a sample name and placeholder cake image so you can see each style. Your photo and text replace them.")]
 body = f'''<section class="hero"><div class="wrap">
 <p class="kicker">Real previews · Free · No sign-up</p>
@@ -420,6 +452,16 @@ body = f'''<section class="hero"><div class="wrap">
 <li><strong>Colleagues:</strong> Minimal White or Cloud White keep things clean and professional.</li>
 </ul>
 <p>Contrast matters more than color: pick a template where text is easy to read. For layout advice read our <a href="/guides/birthday-poster-design-guide">poster design guide</a>.</p>
+<h2>Personalize any template in four steps</h2>
+<ol class="steps">
+<li><strong>Pick the template or theme</strong> that matches the person's personality.</li>
+<li><strong>Add your photo.</strong> Choose a circle, rounded or square shape, then pick a photo frame such as Royal Gold, Silver, Rose, Neon Glow, Crystal, Film Classic, Vintage, Diamond, Rainbow or Emerald.</li>
+<li><strong>Write the message.</strong> Use a preset style as a starting point, then edit it. Need ideas? See our <a href="/birthday-wishes-generator">birthday wishes generator</a>.</li>
+<li><strong>Preview and export.</strong> Download the poster as an image, video or GIF, or generate a shareable wish link.</li>
+</ol>
+<h2>Templates by occasion</h2>
+<p>A first birthday works well with a soft, colorful template and a short message. Milestone birthdays such as the 18th, 30th or 50th suit gold or black templates with the age shown. Birthday wishes for a colleague are best on a clean, light template with a brief, warm line, and religious or family occasions often suit a calm, elegant theme with a blessing in the message.</p>
+<p>Whichever you choose, test it on your phone before sharing, because most birthday wishes are opened on a small screen.</p>
 <h2>Frequently asked questions</h2>
 {"".join("<details><summary>%s</summary><p>%s</p></details>" % (esc(q), esc(a)) for q, a in tfaq)}
 </div>'''
@@ -453,7 +495,7 @@ uses = [("For friends and family", "Surprise a best friend, sibling or cousin wi
         ("For partners", "Combine your favorite photos, a song that matters to you both and a scratch-card date idea.", "/guides/how-to-create-a-birthday-surprise-link"),
         ("When you're far away", "Time-lock a surprise to arrive on their birthday morning, wherever they are.", "/guides/long-distance-birthday-surprise-ideas")]
 ucards = "".join('<a class="card" href="%s"><h3>%s</h3><p>%s</p></a>' % (l, t, d) for t, d, l in uses)
-gcards = "".join('<a class="card" href="/guides/%s"><p class="kicker">%s</p><h3>%s</h3><p>%s</p></a>' % (s, esc(GUIDES[s]["cat"]), esc(GUIDES[s]["title"]), esc(GUIDES[s]["desc"])) for s in ORDER[:3])
+gcards = "".join('<a class="card" href="/guides/%s"><p class="kicker">%s</p><h3>%s</h3><p>%s</p></a>' % (s, esc(GUIDES[s]["cat"]), esc(GUIDES[s]["title"]), esc(GUIDES[s]["desc"])) for s in (ORDER[:3] + ORDER[-3:]))
 wcards = "".join('<a class="card" href="/wishes/%s"><h3>%s</h3><p>%s</p></a>' % (s_, esc(WISH[s_]["label"]) + " wishes", esc(WISH[s_]["desc"])) for s_ in ["birthday-wishes-for-friend","birthday-wishes-for-mother","birthday-wishes-for-brother","birthday-wishes-for-sister","birthday-wishes-in-urdu","funny-birthday-wishes"])
 tcards = "".join('<a class="card" href="/%s"><h3>%s</h3><p>%s</p></a>' % (k, esc(v["label"]), esc(v["desc"])) for k, v in TOOLS.items()) + '<a class="card" href="/birthday-wishes-generator"><h3>Birthday wishes generator</h3><p>Generate personalized birthday messages with a name for any relationship and style.</p></a>'
 hfaq = "".join("<details><summary>%s</summary><p>%s</p></details>" % (esc(q), esc(a)) for q, a in HOME_FAQ)
@@ -517,7 +559,8 @@ body = f'''<script>
 <div class="narrow"><section>
 <h2>Common questions</h2>
 {hfaq}
-<p><a href="/faq">Read the full FAQ →</a></p></section></div>'''
+<p><a href="/faq">Read the full FAQ →</a></p>
+<p>WishCraft is an independent, free project. <a href="/about">Learn more about us</a>.</p></section></div>'''
 home_schema = [
  {"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/"},
  {"@context": "https://schema.org", "@type": ["WebApplication", "SoftwareApplication"], "name": NAME, "url": SITE + "/create", "applicationCategory": "MultimediaApplication",
@@ -525,7 +568,7 @@ home_schema = [
   "description": "Free web app for creating animated birthday wishes with photos, music and a shareable link, and for designing birthday posters, videos and GIFs."},
  faq_schema(HOME_FAQ)]
 write("/", page("/", "Free Birthday Card, Video & Poster Maker Online | WishCraft",
-    "Create personalized birthday cards, animated videos, posters, GIFs and interactive birthday surprises online for free. Add photos, music, messages and beautiful effects with WishCraft.",
+    "Create personalized birthday cards, posters, GIFs and videos online for free. Add photos, music and messages, and share an animated birthday surprise.",
     body, schema=home_schema, current="/"), prio="1.0")
 
 # ---------------- 404
@@ -534,10 +577,12 @@ open(os.path.join(ROOT, "404.html"), "w", encoding="utf8").write(page("/404", "P
 
 # ---------------- /create entry (the app) goes in sitemap; sitemap + robots + vercel
 urls.insert(1, ("/create", "0.9"))
+_touch("/create", open(os.path.join(ROOT, "create.html"), "rb").read())
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for p, pr in urls:
-    sm.append("  <url><loc>%s%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>" % (SITE, p, TODAY, pr))
+    sm.append("  <url><loc>%s%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>" % (SITE, p, _LM[p]["d"], pr))
 sm.append("</urlset>\n")
+json.dump({p: _LM[p] for p, _ in urls}, open(_LM_FILE, "w"), indent=0)
 open(os.path.join(ROOT, "sitemap.xml"), "w").write("\n".join(sm))
 open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n")
 print("built", len(urls), "pages; contact email =", CONTACT_EMAIL)

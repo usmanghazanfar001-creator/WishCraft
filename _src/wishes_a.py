@@ -48,7 +48,7 @@ W["birthday-wishes-for-friend"] = dict(
        "Match their sense of humor. If they'd roll their eyes at a cheesy line, don't send one.",
        "Send it early in their day, then follow up with a call or voice note if you're close.",
        "Pair the message with a photo you both love. A memory is the best gift that costs nothing."],
- related=["birthday-wishes-for-best-friend","funny-birthday-wishes","short-birthday-wishes-and-captions"])
+ related=["birthday-wishes-for-best-friend","funny-birthday-wishes","short-birthday-wishes-and-captions","belated-birthday-wishes"])
 
 W["birthday-wishes-for-best-friend"] = dict(
  label="Best friend", title="Birthday Wishes for a Best Friend: 25 Messages That Mean It",
@@ -233,7 +233,7 @@ W["birthday-wishes-for-mother"] = dict(
  ]),
  ],
  tips=["Be specific about what she did for you; specifics beat grand statements.","Add a wish for her health and rest, not just happiness.","Call her instead of just texting if you can. Hearing your voice means a lot.","A photo from your childhood together makes any message more emotional."],
- related=["birthday-wishes-for-father","birthday-wishes-for-sister","islamic-birthday-wishes-and-duas"])
+ related=["birthday-wishes-for-father","birthday-wishes-for-sister","islamic-birthday-wishes-and-duas","birthday-wishes-for-son-and-daughter"])
 
 W["birthday-wishes-for-father"] = dict(
  label="Father", title="Birthday Wishes for a Father: 28 Heartfelt Messages for Dad & Abu",
@@ -283,4 +283,4 @@ W["birthday-wishes-for-father"] = dict(
  ]),
  ],
  tips=["Say what he taught you; fathers love knowing their lessons stuck.","Don't wait for a perfect speech. A short honest note works.","Spend time with him if you can; presence beats presents.","Share an old photo of the two of you."],
- related=["birthday-wishes-for-mother","birthday-wishes-for-brother","birthday-wishes-for-husband"])
+ related=["birthday-wishes-for-mother","birthday-wishes-for-brother","birthday-wishes-for-husband","birthday-wishes-for-son-and-daughter"])

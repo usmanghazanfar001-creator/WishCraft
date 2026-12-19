@@ -169,10 +169,24 @@ T["birthday-card-maker"] = dict(
 <li>Choose a theme or template.</li>
 <li>Share the link or download the image.</li>
 </ol>"""),
+ ("Which card should you choose?","""<table>
+<tr><th>If you want…</th><th>Choose</th></tr>
+<tr><td>A surprise with music, photos and a cake scene</td><td>Animated ecard (wish link)</td></tr>
+<tr><td>Something to post on social media or print</td><td>Card image (poster)</td></tr>
+<tr><td>To send it early and have it open on the day</td><td>Animated ecard with the time lock</td></tr>
+<tr><td>A quick card with only a photo and short message</td><td>Card image (poster)</td></tr>
+</table>"""),
+ ("Card ideas by relationship","""<ul>
+<li><strong>Parents:</strong> a gold or classic theme, a childhood photo and a message that thanks them for something specific.</li>
+<li><strong>Partner:</strong> a romantic theme, a favorite couple photo and a short, honest line.</li>
+<li><strong>Friend:</strong> a colorful template, an inside joke and a funny photo.</li>
+<li><strong>Colleague:</strong> a clean template and a warm, brief message.</li>
+</ul><p>Browse looks on the <a href="/birthday-templates">birthday templates</a> page.</p>"""),
  ("What to write in a birthday card","""<p>The best card messages mention one specific thing about the person. Start with a greeting using their name, add a short thank-you or memory, then close with a wish for their coming year. See <a href="/guides/how-to-write-a-heartfelt-birthday-message">how to write a heartfelt birthday message</a>, or copy ideas from our collections for a <a href="/wishes/birthday-wishes-for-friend">friend</a>, <a href="/wishes/birthday-wishes-for-mother">mother</a> or <a href="/wishes/birthday-wishes-for-boss-and-colleague">colleague</a>.</p>"""),
  ],
  faq=[("Is there a free birthday ecard maker?","Yes. WishCraft's animated ecard is free and needs no account."),
       ("Can I print the card?","The poster-style card downloads as an image that you can print at small sizes."),
       ("Does the recipient need an account to open the ecard?","No. They open the link in a browser."),
-      ("Can I add a photo?","Yes, both the ecard and the card image support your photo.")],
+      ("Can I add a photo?","Yes, both the ecard and the card image support your photo."),
+      ("Can I choose a frame for the photo?","Yes. Choose from a number of frame styles, including gold, silver, neon and vintage, in both the ecard and the card image.")],
  related=["birthday-surprise-maker","birthday-poster-maker","birthday-wishes-generator"])

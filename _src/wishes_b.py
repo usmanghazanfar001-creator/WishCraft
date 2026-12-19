@@ -43,7 +43,7 @@ W["birthday-wishes-for-husband"] = dict(
  ]),
  ],
  tips=["Mention one small habit you love; it reads as more genuine than \"you're perfect.\"","Say thank you for something specific he did this year.","Plan a small surprise: breakfast, a note in his bag, a photo slideshow.","Keep inside jokes in; they make the message yours."],
- related=["birthday-wishes-for-wife","birthday-wishes-for-father","funny-birthday-wishes"])
+ related=["birthday-wishes-for-wife","birthday-wishes-for-father","funny-birthday-wishes","birthday-wishes-for-son-and-daughter"])
 
 W["birthday-wishes-for-wife"] = dict(
  label="Wife", title="Birthday Wishes for a Wife: 26 Romantic, Heartfelt & Funny Messages",
@@ -230,7 +230,7 @@ W["funny-birthday-wishes"] = dict(
  ]),
  ],
  tips=["Aim the joke at the situation or at yourself, not at their looks.","Know your audience. A joke for a close friend can be too much for a boss.","Pair a joke with a sincere closing line: \"…but seriously, I'm glad you're in my life.\"","If you're in doubt, don't send the joke."],
- related=["birthday-wishes-for-friend","short-birthday-wishes-and-captions","birthday-wishes-for-best-friend"])
+ related=["birthday-wishes-for-friend","short-birthday-wishes-and-captions","birthday-wishes-for-best-friend","belated-birthday-wishes"])
 
 W["short-birthday-wishes-and-captions"] = dict(
  label="Short wishes & captions", title="Short Birthday Wishes & Captions for Instagram, WhatsApp and Cards",
@@ -295,4 +295,4 @@ W["short-birthday-wishes-and-captions"] = dict(
  ]),
  ],
  tips=["Add the person's name to make any short line personal.","Match the platform: playful for Instagram, simple for WhatsApp, warm for cards.","Add an emoji or two only if that's how you normally write.","If you can, pair your caption with a real photo of the two of you."],
- related=["funny-birthday-wishes","birthday-wishes-for-friend","birthday-wishes-for-boss-and-colleague"])
+ related=["funny-birthday-wishes","birthday-wishes-for-friend","birthday-wishes-for-boss-and-colleague","belated-birthday-wishes"])

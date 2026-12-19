@@ -7,7 +7,7 @@ def _fig(name, alt, cap):
 G["how-to-create-a-birthday-video-with-photos-and-music"] = dict(
  title="How to Create a Birthday Video With Photos and Music",
  meta_title="How to Create a Birthday Video With Photos and Music",
- desc="A practical guide to making a birthday video from your photos and a favorite song: planning, photo order, timing, music choice, formats and sharing, plus what WishCraft can and can't export.",
+ desc="Make a birthday video from your photos and a favorite song: photo order, timing, music, formats and sharing, plus what WishCraft can export.",
  cat="Tutorials", read="9 min read", updated="November 8, 2026",
  body=lambda: '''
 <p>A birthday video made from real photos and a song the person loves is one of the most replayed gifts you can send. It doesn't take editing skills. It takes a plan: a clear story, the right photos in the right order, music that fits and a format that suits where you'll share it.</p>
@@ -84,7 +84,7 @@ G["how-to-create-a-birthday-video-with-photos-and-music"] = dict(
 G["best-ways-to-create-an-animated-birthday-gif"] = dict(
  title="Best Ways to Create an Animated Birthday GIF",
  meta_title="Best Ways to Create an Animated Birthday GIF (With Name)",
- desc="Four practical ways to make an animated birthday GIF, from a browser tool to a phone app or a short video, with advice on size, text, looping and sharing on WhatsApp.",
+ desc="Four ways to make an animated birthday GIF, from a browser tool to a short video, with tips on size, text, looping and sharing on WhatsApp.",
  cat="Tutorials", read="8 min read", updated="November 8, 2026",
  body=lambda: '''
 <p>A birthday GIF is a tiny looping animation that plays automatically in almost any chat app. It's light, funny and instantly understood, which is why people keep sending them. The challenge is making one that looks good and still loads fast.</p>

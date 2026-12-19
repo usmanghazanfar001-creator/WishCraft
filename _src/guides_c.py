@@ -3,7 +3,7 @@ G = {}
 G["25-birthday-surprise-ideas"] = dict(
  title="25 Creative Birthday Surprise Ideas for Any Budget",
  meta_title="25 Creative Birthday Surprise Ideas (Free to Fancy)",
- desc="25 birthday surprise ideas that work for partners, friends, parents and kids, from free digital surprises to small-budget experiences, with tips to pull them off.",
+ desc="25 birthday surprise ideas for partners, friends, parents and kids, from free digital surprises to small-budget plans, with tips to pull them off.",
  cat="Ideas", read="9 min read",
  body=lambda: '''
 <p>The best birthday surprises aren't the most expensive. They're the ones that show you paid attention. Below are 25 ideas grouped by effort and budget, with notes on who each one suits and what can go wrong.</p>
@@ -72,7 +72,7 @@ G["25-birthday-surprise-ideas"] = dict(
 G["how-to-make-a-birthday-website-for-someone"] = dict(
  title="How to Make a Birthday Website for Someone Special",
  meta_title="How to Make a Birthday Website for Someone Special",
- desc="Make a personal birthday website without coding: what to include, how to structure it, and how to use a free surprise-page maker instead of building from scratch.",
+ desc="Make a personal birthday website without coding: what to include, how to structure it and how to use a free surprise-page maker.",
  cat="Tutorials", read="7 min read",
  body=lambda: '''
 <p>A birthday website is a small web page made for one person: photos, a message, music, maybe a game or a countdown. It's a popular surprise because it feels more personal than a card and can be opened on any phone. You can build one from scratch or use a tool that does the layout for you.</p>
@@ -131,7 +131,7 @@ G["how-to-make-a-birthday-website-for-someone"] = dict(
 G["how-to-make-a-personalized-birthday-card-online"] = dict(
  title="How to Make a Personalized Birthday Card Online (Free, in 5 Steps)",
  meta_title="How to Make a Personalized Birthday Card Online",
- desc="Make a personalized digital birthday card online for free: choose between an animated ecard and a poster-style card, add a photo and a message, and share or download it.",
+ desc="Make a personalized digital birthday card online for free: pick an animated ecard or poster-style card, add a photo and message, then share it.",
  cat="Tutorials", read="6 min read",
  body=lambda: '''
 <p>A personalized birthday card says more than a store-bought one because it has their name, your photo together and words that sound like you. You can make one online in about ten minutes. This guide covers two kinds: an animated ecard sent as a link, and a poster-style card image you can post or print.</p>
