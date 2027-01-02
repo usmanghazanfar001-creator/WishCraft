@@ -7,6 +7,7 @@ from layout import *
 from guides_a import G as GA
 from guides_b import G as GB
 from guides_d import G as GD
+from guides_e import G as GE
 from guides_c import G as GC
 from wishes_a import W as WA
 from wishes_b import W as WB
@@ -14,12 +15,14 @@ from wishes_c import W as WC
 from tools import T as TOOLS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GUIDES = {}; GUIDES.update(GA); GUIDES.update(GB); GUIDES.update(GC); GUIDES.update(GD)
+GUIDES = {}; GUIDES.update(GA); GUIDES.update(GB); GUIDES.update(GC); GUIDES.update(GD); GUIDES.update(GE)
 ORDER = ["how-to-create-a-birthday-surprise-link", "birthday-wishes-messages", "how-to-write-a-heartfelt-birthday-message",
          "birthday-photo-tips-for-memory-stories", "birthday-poster-design-guide", "long-distance-birthday-surprise-ideas",
          "share-birthday-wishes-on-whatsapp", "25-birthday-surprise-ideas", "how-to-make-a-birthday-website-for-someone",
          "how-to-make-a-personalized-birthday-card-online",
-         "how-to-create-a-birthday-video-with-photos-and-music", "best-ways-to-create-an-animated-birthday-gif"]
+         "how-to-create-a-birthday-video-with-photos-and-music", "best-ways-to-create-an-animated-birthday-gif",
+         "milestone-birthday-messages", "free-digital-birthday-gift-ideas", "birthday-message-to-an-old-friend",
+         "how-to-collect-birthday-messages-from-a-group", "birthday-wish-etiquette"]
 assert set(ORDER) == set(GUIDES)
 urls = []
 
